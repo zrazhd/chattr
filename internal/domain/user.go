@@ -7,21 +7,23 @@ import (
 
 type User struct {
 	ID        string
-	username  string
-	password  string
-	createdAt time.Time
+	Username  string
+	Password  string
+	CreatedAt time.Time
 }
 
 func (u *User) Validate() error {
 	if u.ID == "" {
 		return errors.New("User has no ID")
 	}
-	if u.username == "" {
+	if u.Username == "" {
 		return errors.New("User has no username")
 	}
-	if u.password != "" {
+	if u.Password == "" {
 		return errors.New("User has no password")
 	}
-	if u.createdAt.After(time.Now())
+	if u.CreatedAt.After(time.Now()) {
+		return errors.New("User created after NOW")
+	}
 	return nil
 }
