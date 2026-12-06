@@ -5,6 +5,6 @@ import "time"
 
 type Chat struct {
 	ID        string
-	name      string
+	Name      string
 	CreatedAt time.Time
 }

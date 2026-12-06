@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"context"
 	"errors"
 	"time"
 )
@@ -26,4 +27,9 @@ func (u *User) Validate() error {
 		return errors.New("User created after NOW")
 	}
 	return nil
+}
+
+type UserRepo interface {
+	Save(ctx context.Context, u *User) error
+	GetByID(ctx context.Context, ID string) (*User, error)
 }
