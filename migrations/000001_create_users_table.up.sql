@@ -2,5 +2,5 @@ CREATE TABLE users(
 	ID VARCHAR(100) PRIMARY KEY,
 	Username VARCHAR(100) NOT NULL UNIQUE,
 	Password VARCHAR(100) NOT NULL,
-	CreatedAd TIME 
+	CreatedAt TIME 
 );

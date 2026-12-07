@@ -30,6 +30,7 @@ func (u *User) Validate() error {
 }
 
 type UserRepo interface {
-	Save(ctx context.Context, u *User) error
-	GetByID(ctx context.Context, ID string) (*User, error)
+	SaveUser(ctx context.Context, u *User) error
+	GetUserByID(ctx context.Context, ID string) (*User, error)
+	GetUserByUsername(ctx context.Context, username string) (*User, error)
 }
