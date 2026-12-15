@@ -3,7 +3,7 @@ package websocket
 import (
 	"log"
 
-	"github.com/gorilla/websocket"
+	"chattr/internal/domain"
 )
 
 func (c *Client) ReadPump() {
@@ -12,12 +12,13 @@ func (c *Client) ReadPump() {
 		c.conn.Close()
 	}()
 	for {
-		_, message, err := c.conn.ReadMessage()
+		var message domain.Message
+		err := c.conn.ReadJSON(&message)
 		if err != nil {
 			log.Printf("cannot get message from client: %s", c.UserID)
 			return
 		}
-		c.Hub.Broadcast <- message
+		c.Hub.Broadcast <- &message
 	}
 }
 
@@ -29,7 +30,7 @@ func (c *Client) WritePump() {
 			log.Printf("cannot get message from: %s", c.UserID)
 			return
 		}
-		err := c.conn.WriteMessage(websocket.TextMessage, message)
+		err := c.conn.WriteJSON(message)
 		if err != nil {
 			log.Printf("cannot write message to %s", c.UserID)
 		}
